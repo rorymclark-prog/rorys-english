@@ -33,19 +33,35 @@
 
 .practice-desk .practice-desk-header {padding:1.15rem 1.35rem}
 .practice-source-switch {display:flex;gap:.3rem;flex-wrap:wrap;background:var(--re-soft);padding:.3rem;border-radius:1rem;width:fit-content;margin-top:1rem}
-.practice-source-switch button {flex:1 0 auto;min-height:44px;padding:.65rem .95rem;border-radius:.75rem;font-size:.95rem;font-weight:700;color:var(--re-ink)}
+.practice-source-switch button {flex:1 0 auto;min-height:44px;padding:.65rem .95rem;border-radius:.75rem;font-size:1rem;font-weight:700;color:var(--re-ink)}
 .practice-source-switch [aria-pressed=true] {background:var(--re-accent);color:var(--re-onaccent)}
 .practice-desk-purpose summary {cursor:pointer;font-weight:700;min-height:28px}
 .practice-desk .practice-desk-filters {margin:.8rem 0}
 .practice-desk-source strong {overflow-wrap:anywhere}
 @media(max-width:420px){.practice-source-switch{width:100%}.practice-source-switch button{font-size:.875rem;padding:.5rem}.practice-desk .practice-desk-filters button{flex:1 1 43%}}
 
+.practice-desk {
+  --desk-success-ink: #164833;
+  --desk-success: #207853;
+  --desk-shadow: #272a6607;
+  --desk-plum: #332c68;
+  --desk-hint-ink: #553418;
+  --desk-hint-edge: #a35411;
+  --desk-hint-strong: #ac5a20;
+  --desk-eyebrow: #e4ddff;
+  --desk-success-bg: #e8f4ec;
+  --desk-subtitle: #eeeaff;
+  --desk-hint-bg: #fff3dd;
+  --desk-heading: #fffaf0;
+  --desk-paper: #fffcf4;
+}
+
 /* Keep the learner's answer and the returned example in the same column. */
 .practice-desk{max-width:880px;margin-inline:auto;overflow-wrap:anywhere}
-.practice-desk .practice-desk-header{background:#332c68;color:#fffcf4;align-items:center;padding:1.55rem 2rem;border:0;gap:12px}
-.practice-desk .practice-desk-header .work-eyebrow{letter-spacing:.13em;color:#e4ddff;font-size:.73rem;text-transform:uppercase}
-.practice-desk-header h2#practice-desk-title{color:#fffaf0;font:500 clamp(30px,4vw,47px)/1.08 Georgia,serif;letter-spacing:-.04em;margin:.45rem 0}
-.practice-desk .practice-desk-header p:last-child{color:#eeeaff;font-size:1rem;line-height:1.4}
+.practice-desk .practice-desk-header{background:var(--desk-plum);color:var(--desk-paper);align-items:center;padding:1.55rem 2rem;border:0;gap:12px}
+.practice-desk .practice-desk-header .work-eyebrow{letter-spacing:.13em;color:var(--desk-eyebrow);font-size:.75rem;text-transform:uppercase}
+.practice-desk-header h2#practice-desk-title{color:var(--desk-heading);font:500 clamp(1.875rem,4vw,2.9375rem)/1.08 Georgia,serif;letter-spacing:-.04em;margin:.45rem 0}
+.practice-desk .practice-desk-header p:last-child{color:var(--desk-subtitle);font-size:1rem;line-height:1.4}
 .desk-sketch{width:24%;height:auto;flex-shrink:0}
 .practice-desk .practice-source-switch{border-bottom:1px solid var(--re-line);width:100%;border-radius:0;background:none;margin-top:8px;gap:12px;padding:0}
 .practice-desk .practice-source-switch button{border:0;border-bottom:3px solid transparent;border-radius:0;padding:12px 6px;flex:0 1 auto;background:transparent;color:var(--re-muted)}
@@ -55,35 +71,35 @@
 .practice-desk-session-status progress::-webkit-progress-bar{background:var(--re-soft)}
 .practice-desk-session-status progress::-webkit-progress-value{background:var(--re-accent)}
 .practice-desk .practice-desk-grid{grid-template-columns:1fr}
-.practice-desk-grid .practice-desk-card{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 12px;padding:0 25px 20px;box-shadow:0 6px 20px #272a6607}
-.practice-desk .practice-desk-card-meta,.practice-desk .practice-desk-source{border:0;padding:16px 0;gap:4px;font-size:.88rem;min-width:0}
+.practice-desk-grid .practice-desk-card{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 12px;padding:0 25px 20px;box-shadow:0 6px 20px var(--desk-shadow)}
+.practice-desk .practice-desk-card-meta,.practice-desk .practice-desk-source{border:0;padding:16px 0;gap:4px;font-size:.875rem;min-width:0}
 .practice-desk .practice-desk-source{align-items:flex-end;text-align:right}
 .practice-desk .practice-desk-card-meta{flex-direction:column;align-items:flex-start}
 .practice-desk .practice-desk-card .document-practice{grid-column:1/-1;border-top:1px solid var(--re-line)}
 .practice-desk .practice-desk-card .document-practice>article{padding:18px 0 0}
-.practice-desk .practice-desk-card .document-practice h4{font-weight:700;color:var(--re-accent);font-size:.92rem}
+.practice-desk .practice-desk-card .document-practice h4{font-weight:700;color:var(--re-accent);font-size:1rem}
 .practice-desk .practice-desk-card .document-practice h4+p{font:500 clamp(22px,3vw,31px)/1.35 Georgia,serif;letter-spacing:-.016em}
-.practice-desk .practice-desk-card .practice-desk-recall-note{font-size:.9rem;margin:6px 0 13px!important}
+.practice-desk .practice-desk-card .practice-desk-recall-note{font-size:.875rem;margin:6px 0 13px!important}
 .desk-options{padding:0;border:0;min-width:0;display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
-.desk-options legend{font-weight:700;font-size:.87rem;margin-bottom:8px}
+.desk-options legend{font-weight:700;font-size:.875rem;margin-bottom:8px}
 .practice-desk .document-practice .desk-options label{display:flex;align-items:center;gap:8px;padding:11px 15px;min-height:48px;min-width:0;margin:0;cursor:pointer;border:1px solid var(--re-line);border-radius:10px;font-size:1rem;font-weight:600;flex:1 1 105px}
 .desk-options input{flex-shrink:0;margin:0;width:17px;height:17px;accent-color:var(--re-accent)}
 .desk-options label:has(:checked){background:var(--re-soft);border-color:var(--re-accent)!important;box-shadow:0 0 0 1px var(--re-accent)}
-.desk-options label:focus-within,.practice-desk :is(button,a,summary):focus-visible{outline:3px solid #a35411;outline-offset:3px}
+.desk-options label:focus-within,.practice-desk :is(button,a,summary):focus-visible{outline:3px solid var(--desk-hint-edge);outline-offset:3px}
 .practice-desk .document-practice article>button.doc-secondary{background:var(--re-accent);color:var(--re-onaccent);padding:12px 24px;font-weight:700;font-size:1rem;border:0;border-radius:9px;min-height:46px}
 .practice-desk .document-practice article>button:disabled{background:var(--re-soft);color:var(--re-muted);cursor:default}
-.practice-desk .doc-reading-note{background:#fff3dd;border-left:4px solid #ac5a20;padding:14px 18px;color:#553418;margin-top:18px}
-.practice-desk .doc-reading-note[data-outcome=correct]{background:#e8f4ec;color:#164833;border-color:#207853}
+.practice-desk .doc-reading-note{background:var(--desk-hint-bg);border-left:4px solid var(--desk-hint-strong);padding:14px 18px;color:var(--desk-hint-ink);margin-top:18px}
+.practice-desk .doc-reading-note[data-outcome=correct]{background:var(--desk-success-bg);color:var(--desk-success-ink);border-color:var(--desk-success)}
 .practice-desk .doc-reading-note p{color:inherit;margin:4px 0}
 .practice-desk .practice-desk-session-footer{padding:0;margin-top:14px;border:0}
 @media(max-width:600px){
  .practice-desk .practice-desk-header{padding:18px;position:relative}
  .practice-desk-header .desk-sketch{width:66px;position:absolute;top:6px;right:9px}
- .practice-desk-header h2#practice-desk-title{margin-top:16px;font-size:28px}
- .practice-desk .practice-desk-header p:last-child{font-size:14px}
+ .practice-desk-header h2#practice-desk-title{margin-top:16px;font-size:1.75rem}
+ .practice-desk .practice-desk-header p:last-child{font-size:.875rem}
  .practice-desk-grid .practice-desk-card{padding:0 16px 15px}
- .practice-desk .practice-source-switch button{padding:10px 0;flex:auto;font-size:14px}
- .practice-desk .practice-desk-session-status{font-size:13px}
- .practice-desk .document-practice .desk-options label{padding:9px 7px;gap:6px;flex:1 1 68px;font-size:15px}
+ .practice-desk .practice-source-switch button{padding:10px 0;flex:auto;font-size:.875rem}
+ .practice-desk .practice-desk-session-status{font-size:.875rem}
+ .practice-desk .document-practice .desk-options label{padding:9px 7px;gap:6px;flex:1 1 68px;font-size:1rem}
  .practice-desk .document-practice article>button.doc-secondary{width:100%}
 }
