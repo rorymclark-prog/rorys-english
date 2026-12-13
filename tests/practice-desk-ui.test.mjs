@@ -77,3 +77,16 @@ test('a grouped teacher practice link opens all retries with their saved dates',
  h.props.hidePreviousUntilAttempt=false;h.search('?practice=document-001');
  const html=h.html();assert.match(html,/<details open/);assert.match(html,/2 saved attempts/);assert.match(html,/OLD ANSWER/);assert.match(html,/went/);assert.match(html,/2026-11-12T06:30:00Z/);
 });
+
+test('a receipt without usable feedback retains the draft and never marks it complete', async()=>{
+ for (const result of [null,{}, {status:'unknown',example:'a',explanation:'b'}, {status:'correct'}]) {
+  const h=exerciseHarness();
+  h.start();
+  h.resolve({...h.result,attempt:{...h.result.attempt,result}});
+  await new Promise(setImmediate);
+  assert.equal(h.receipts.length,0);
+  assert.equal(h.saved.length,0);
+  assert.match(h.html(),/Could not confirm your attempt/);
+  h.unmount();
+ }
+});

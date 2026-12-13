@@ -30,3 +30,60 @@
 .lesson-brief-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;border-top:1px solid var(--teacher-line,var(--re-line));padding-top:1.25rem;margin-top:1.5rem}.lesson-brief-actions>span{color:var(--teacher-muted,var(--re-muted));font-size:.75rem}.lesson-brief :is(p,strong,a){overflow-wrap:anywhere}.lesson-brief button:disabled,.lesson-brief fieldset:disabled{opacity:.6}
 @media(max-width:850px){.lesson-brief-sources,.lesson-brief-fields{grid-template-columns:1fr}.lesson-brief-header{flex-direction:column;gap:1rem}.lesson-brief-timing{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:400px){.lesson-brief{padding:1.1rem!important}.lesson-brief-timing{grid-template-columns:1fr}.lesson-brief-section-heading{align-items:flex-start;flex-direction:column}.lesson-brief-actions>*{width:100%;text-align:center}}
+
+.practice-desk .practice-desk-header {padding:1.15rem 1.35rem}
+.practice-source-switch {display:flex;gap:.3rem;flex-wrap:wrap;background:var(--re-soft);padding:.3rem;border-radius:1rem;width:fit-content;margin-top:1rem}
+.practice-source-switch button {flex:1 0 auto;min-height:44px;padding:.65rem .95rem;border-radius:.75rem;font-size:.95rem;font-weight:700;color:var(--re-ink)}
+.practice-source-switch [aria-pressed=true] {background:var(--re-accent);color:var(--re-onaccent)}
+.practice-desk-purpose summary {cursor:pointer;font-weight:700;min-height:28px}
+.practice-desk .practice-desk-filters {margin:.8rem 0}
+.practice-desk-source strong {overflow-wrap:anywhere}
+@media(max-width:420px){.practice-source-switch{width:100%}.practice-source-switch button{font-size:.875rem;padding:.5rem}.practice-desk .practice-desk-filters button{flex:1 1 43%}}
+
+/* Keep the learner's answer and the returned example in the same column. */
+.practice-desk{max-width:880px;margin-inline:auto;overflow-wrap:anywhere}
+.practice-desk .practice-desk-header{background:#332c68;color:#fffcf4;align-items:center;padding:1.55rem 2rem;border:0;gap:12px}
+.practice-desk .practice-desk-header .work-eyebrow{letter-spacing:.13em;color:#e4ddff;font-size:.73rem;text-transform:uppercase}
+.practice-desk-header h2#practice-desk-title{color:#fffaf0;font:500 clamp(30px,4vw,47px)/1.08 Georgia,serif;letter-spacing:-.04em;margin:.45rem 0}
+.practice-desk .practice-desk-header p:last-child{color:#eeeaff;font-size:1rem;line-height:1.4}
+.desk-sketch{width:24%;height:auto;flex-shrink:0}
+.practice-desk .practice-source-switch{border-bottom:1px solid var(--re-line);width:100%;border-radius:0;background:none;margin-top:8px;gap:12px;padding:0}
+.practice-desk .practice-source-switch button{border:0;border-bottom:3px solid transparent;border-radius:0;padding:12px 6px;flex:0 1 auto;background:transparent;color:var(--re-muted)}
+.practice-desk .practice-source-switch button[aria-pressed=true]{color:var(--re-accent);border-color:currentColor}
+.practice-desk .practice-desk-session-status{display:grid;grid-template-columns:1fr auto;margin:16px 0;gap:8px}
+.practice-desk-session-status progress{grid-column:1/-1;width:100%;height:6px;border:0;appearance:none;accent-color:var(--re-accent);background:var(--re-soft);border-radius:4px;overflow:hidden}
+.practice-desk-session-status progress::-webkit-progress-bar{background:var(--re-soft)}
+.practice-desk-session-status progress::-webkit-progress-value{background:var(--re-accent)}
+.practice-desk .practice-desk-grid{grid-template-columns:1fr}
+.practice-desk-grid .practice-desk-card{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 12px;padding:0 25px 20px;box-shadow:0 6px 20px #272a6607}
+.practice-desk .practice-desk-card-meta,.practice-desk .practice-desk-source{border:0;padding:16px 0;gap:4px;font-size:.88rem;min-width:0}
+.practice-desk .practice-desk-source{align-items:flex-end;text-align:right}
+.practice-desk .practice-desk-card-meta{flex-direction:column;align-items:flex-start}
+.practice-desk .practice-desk-card .document-practice{grid-column:1/-1;border-top:1px solid var(--re-line)}
+.practice-desk .practice-desk-card .document-practice>article{padding:18px 0 0}
+.practice-desk .practice-desk-card .document-practice h4{font-weight:700;color:var(--re-accent);font-size:.92rem}
+.practice-desk .practice-desk-card .document-practice h4+p{font:500 clamp(22px,3vw,31px)/1.35 Georgia,serif;letter-spacing:-.016em}
+.practice-desk .practice-desk-card .practice-desk-recall-note{font-size:.9rem;margin:6px 0 13px!important}
+.desk-options{padding:0;border:0;min-width:0;display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.desk-options legend{font-weight:700;font-size:.87rem;margin-bottom:8px}
+.practice-desk .document-practice .desk-options label{display:flex;align-items:center;gap:8px;padding:11px 15px;min-height:48px;min-width:0;margin:0;cursor:pointer;border:1px solid var(--re-line);border-radius:10px;font-size:1rem;font-weight:600;flex:1 1 105px}
+.desk-options input{flex-shrink:0;margin:0;width:17px;height:17px;accent-color:var(--re-accent)}
+.desk-options label:has(:checked){background:var(--re-soft);border-color:var(--re-accent)!important;box-shadow:0 0 0 1px var(--re-accent)}
+.desk-options label:focus-within,.practice-desk :is(button,a,summary):focus-visible{outline:3px solid #a35411;outline-offset:3px}
+.practice-desk .document-practice article>button.doc-secondary{background:var(--re-accent);color:var(--re-onaccent);padding:12px 24px;font-weight:700;font-size:1rem;border:0;border-radius:9px;min-height:46px}
+.practice-desk .document-practice article>button:disabled{background:var(--re-soft);color:var(--re-muted);cursor:default}
+.practice-desk .doc-reading-note{background:#fff3dd;border-left:4px solid #ac5a20;padding:14px 18px;color:#553418;margin-top:18px}
+.practice-desk .doc-reading-note[data-outcome=correct]{background:#e8f4ec;color:#164833;border-color:#207853}
+.practice-desk .doc-reading-note p{color:inherit;margin:4px 0}
+.practice-desk .practice-desk-session-footer{padding:0;margin-top:14px;border:0}
+@media(max-width:600px){
+ .practice-desk .practice-desk-header{padding:18px;position:relative}
+ .practice-desk-header .desk-sketch{width:66px;position:absolute;top:6px;right:9px}
+ .practice-desk-header h2#practice-desk-title{margin-top:16px;font-size:28px}
+ .practice-desk .practice-desk-header p:last-child{font-size:14px}
+ .practice-desk-grid .practice-desk-card{padding:0 16px 15px}
+ .practice-desk .practice-source-switch button{padding:10px 0;flex:auto;font-size:14px}
+ .practice-desk .practice-desk-session-status{font-size:13px}
+ .practice-desk .document-practice .desk-options label{padding:9px 7px;gap:6px;flex:1 1 68px;font-size:15px}
+ .practice-desk .document-practice article>button.doc-secondary{width:100%}
+}

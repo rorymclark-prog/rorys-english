@@ -52,3 +52,17 @@ test('partial detail failures retain successful work and list failures remain er
  await assert.rejects(desk.loadPracticeDesk('student',false,{request:async()=>({ok:false,error:'Sign in again'})}),/Sign in again/);
  const empty=await desk.loadPracticeDesk('student',false,{request:async()=>({ok:true,documents:[]})});assert.equal(empty.cards.length,0);assert.equal(empty.hasMore,false);assert.equal(empty.warnings.length,0);
 });
+
+test('returned homework reads only the right learner, release, version and namespace',async()=>{
+ const rows=['ready','pending','held','future','draft','bad'].map(id=>({id,reviewed:id==='draft'?'':'2026-01-03',submitted:'2026-01-01',reviewPending:id==='held',feedbackAvailableAt:id==='future'?'2999-01-01':''}));
+ const calls=[];
+ const result=await desk.loadHomeworkDesk('one',false,{today:'2026-10-29',request:async(code,t,b)=>{
+   assert.equal(code,'one');assert.equal(t,false);if(b.action==='submissions')return {ok:true,submissions:rows};
+   assert.equal(b.action,'workFeedback');assert.equal(b.sourceType,'submission');calls.push(b.id);
+   return {ok:b.id!=='bad',pending:b.id==='pending',version:'v1',analysis:{exercises:[exercise()]},attempts:[attempt('a','2026-10-28'),attempt('b','2026-10-28','try-again',{documentId:'submission:ready'}),attempt('c','2026-10-28','correct',{documentId:'submission:ready',version:'v2'})]};
+ }});
+ assert.deepEqual(calls,['ready','pending','bad']);assert.equal(result.warnings.length,1);assert.equal(result.cards.length,1);
+ const card=result.cards[0];assert.equal(card.state,'retry');assert.equal(card.attempts.length,1);assert.equal(card.exercise.example,undefined);
+ assert.equal(card.documentId,'submission:ready');
+ await assert.rejects(desk.loadHomeworkDesk('two',false,{request:async()=>({ok:false})}),/Could not check/);
+});

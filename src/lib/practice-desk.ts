@@ -77,3 +77,43 @@ export async function loadPracticeDesk(code:string,teacher=false,options:LoadOpt
   const sources=results.filter((source):source is PracticeSource=>source!==null);
   return {sources,cards:buildPracticeCards(sources,today),warnings:failed?[`${failed===1?'One piece':`${failed} pieces`} of saved work could not be checked. You can refresh to try again.`]:[],hasMore:candidates.length>SOURCE_LIMIT};
 }
+
+type Homework = Pick<import('./remote').Submission, 'id'|'title'|'submitted'|'reviewPending'|'feedbackAvailableAt'|'reviewed'>;
+type HomeworkFeedback = {
+  analysis?: Pick<import('./documents').DocumentAnalysis,'exercises'>;
+  version?: string; attempts?: DocumentPracticeAttempt[]; needsTeacherCheck?: boolean;
+};
+/** Read already-returned homework only. Never starts an analysis or returns answer guidance. */
+export async function loadHomeworkDesk(code:string,teacher=false,options:LoadOptions={}):Promise<PracticeDeskData> {
+  const rpc=options.request||documentRequest,today=options.today||practiceDeskToday();
+  const list=await rpc(code,teacher,{action:'submissions'}) as Awaited<ReturnType<typeof rpc>>&{submissions?:Homework[]};
+  if(!list.ok||!Array.isArray(list.submissions))throw new Error('Could not check your homework. Please try again.');
+  const released = list.submissions.filter(row=>
+    row.id && row.reviewed && Number.isFinite(Date.parse(row.reviewed)) && Date.parse(row.reviewed)<=Date.now() &&
+    !row.reviewPending && (!row.feedbackAvailableAt || Date.parse(row.feedbackAvailableAt)<=Date.now()) &&
+    !softwareCheck(row.title||'')
+  ).sort((a,b)=>Date.parse(b.reviewed)-Date.parse(a.reviewed));
+  const unique=[...new Map(released.map(row=>[row.id,row])).values()];
+  const sources:PracticeSource[]=[];
+  let failed=0;
+  // Limit the number of calls and preserve the reader's existing concurrency ceiling.
+  const selected=unique.slice(0,SOURCE_LIMIT);
+  for(let i=0;i<selected.length;i+=CONCURRENCY){
+    const batch=await Promise.all(selected.slice(i,i+CONCURRENCY).map(async row=>{
+      try{
+        const r=await rpc(code,teacher,{action:'workFeedback',sourceType:'submission',id:row.id}) as Awaited<ReturnType<typeof rpc>>&HomeworkFeedback;
+        if(!r.ok||r.error){failed++;return null;}
+        if(!r.version||r.pending||r.needsTeacherCheck||!r.analysis?.exercises?.length)return null;
+        const id='submission:'+row.id;
+        const source:PracticeSource={id,documentId:id,title:row.title||'Typed homework',created:row.submitted,
+          version:r.version,exercises:r.analysis.exercises,attempts:r.attempts||[]};
+        const cards=buildPracticeCards([source],today);
+        if(!cards.length)return null;
+        return {...source,exercises:cards.map(c=>c.exercise),attempts:cards.flatMap(c=>c.attempts)};
+      }catch{failed++;return null;}
+    }));
+    for(const source of batch)if(source)sources.push(source);
+  }
+  return {sources,cards:buildPracticeCards(sources,today),hasMore:unique.length>SOURCE_LIMIT,
+    warnings:failed?['Some homework could not be opened. Your saved answers are safe.']:[]};
+}
